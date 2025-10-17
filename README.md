@@ -1,6 +1,6 @@
 # DM121-CV - Portfolio Website
 
-Um projeto de currículo/portfólio web responsivo e modular, construído com HTML e CSS puro.
+Um projeto de currículo/portfólio web responsivo e modular, construído com HTML CSS e Javascript.
 
 ## 📁 Estrutura do Projeto
 
