@@ -1,0 +1,218 @@
+/* Top Controls Component - Vertical Bar */
+.top-controls {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 108px; /* 40px button + 34px padding each side = 108px */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 43px; /* Spacing between buttons */
+    z-index: 1000;
+    background-color: var(--bg-white);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
+    padding: 34px; /* 34px padding on all sides */
+}
+
+.control-btn {
+    width: 40px; /* Changed from 45px to 40px */
+    height: 40px; /* Changed from 45px to 40px */
+    border-radius: 50%;
+    border: none;
+    background-color: #F0F0F0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 0; /* Remove margin as gap handles spacing */
+    text-decoration: none;
+}
+
+.control-btn:hover {
+    background-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.control-btn.active {
+    background-color: var(--primary-color);
+}
+
+.icon-img {
+    width: 18px; /* Changed from 24px to 18px */
+    height: 18px; /* Changed from 24px to 18px */
+    transition: transform 0.3s ease;
+    /* Remove filter to keep original SVG colors */
+}
+
+/* Force Home icon color */
+.control-btn[data-section="home"] .icon-img {
+    filter: brightness(0) saturate(100%) invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(93%) contrast(87%);
+    /* This filter converts to #767676 */
+}
+
+/* Active icon color - #2b2b2b for all icons when selected */
+.control-btn.active .icon-img {
+    filter: brightness(0) saturate(100%) invert(13%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(98%) contrast(89%) !important;
+    /* This filter converts to #2b2b2b (dark gray) */
+}
+
+.control-btn:hover .icon-img {
+    transform: scale(1.1);
+}
+
+/* Theme specific styles */
+.control-btn.theme-toggle.dark-mode .icon::before {
+    content: '🌙';
+}
+
+.control-btn.theme-toggle:not(.dark-mode) .icon::before {
+    content: '☀️';
+}
+
+/* Tooltip effect */
+.control-btn::after {
+    content: attr(title);
+    position: absolute;
+    right: 65px;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    background-color: #222;
+    color: #FFFFFF;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    right: 55px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent #222;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover::after,
+.control-btn:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Color Picker Dropdown */
+.color-options {
+    position: absolute;
+    top: 50%;
+    right: 70px;
+    transform: translateY(-50%);
+    background-color: var(--bg-white);
+    padding: 10px;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    display: none;
+    gap: 8px;
+    flex-direction: column;
+    z-index: 999;
+}
+
+.color-options.active {
+    display: flex;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-option.yellow {
+    background-color: #FFC107;
+}
+
+.color-option.blue {
+    background-color: #2196F3;
+}
+
+.color-option.green {
+    background-color: #4CAF50;
+}
+
+.color-option.purple {
+    background-color: #9C27B0;
+}
+
+.color-option.red {
+    background-color: #F44336;
+}
+
+.color-option.orange {
+    background-color: #FF9800;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .top-controls {
+        width: 90px; /* Reduce padding for tablet */
+        padding: 25px;
+        gap: 35px;
+    }
+    
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .control-btn .icon-img {
+        width: 16px; /* Slightly smaller for tablet */
+        height: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-controls {
+        width: 70px; /* Further reduce for mobile */
+        padding: 15px;
+        gap: 30px;
+    }
+    
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .control-btn .icon-img {
+        width: 14px; /* Smaller for mobile */
+        height: 14px;
+    }
+    
+    .control-btn::after,
+    .control-btn::before {
+        display: none;
+    }
+}

@@ -1,0 +1,25 @@
+/* Main Layout */
+.main-content {
+    margin-left: var(--sidebar-width);
+    margin-right: 108px; /* Space for right controls bar (40px button + 34px padding each side) */
+    width: calc(100% - var(--sidebar-width) - 108px);
+    padding: var(--spacing-xl) var(--spacing-2xl);
+}
+
+/* Section Styles */
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}

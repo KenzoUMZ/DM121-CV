@@ -1,0 +1,68 @@
+/* CSS Variables */
+:root {
+    /* Colors */
+    --primary-color: #FFC107;
+    --primary-hover: #FFB300;
+    --accent-color: #FFC107;
+    --text-dark: #222;
+    --text-medium: #666;
+    --text-light: #888;
+    --bg-white: #FFFFFF;
+    --bg-light: #FAFAFA;
+    --bg-gray: #F5F5F5;
+    --border-color: #E5E5E5;
+    --border-light: #F0F0F0;
+    
+    /* Spacing */
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 30px;
+    --spacing-xl: 40px;
+    --spacing-2xl: 60px;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+    --radius-round: 25px;
+    --radius-circle: 50%;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --shadow-primary: 0 4px 12px rgba(255, 193, 7, 0.3);
+    --shadow-primary-lg: 0 6px 20px rgba(255, 193, 7, 0.3);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Layout */
+    --sidebar-width: 300px;
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --text-dark: #E0E0E0;
+    --text-medium: #B0B0B0;
+    --text-light: #909090;
+    --bg-white: #2D2D2D;
+    --bg-light: #1A1A1A;
+    --bg-gray: #252525;
+    --border-color: #404040;
+    --border-light: #353535;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Apply smooth transition to all color changes */
+* {
+    transition: background-color var(--transition-normal), 
+                color var(--transition-normal),
+                border-color var(--transition-normal);
+}
+

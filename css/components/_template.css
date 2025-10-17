@@ -1,0 +1,315 @@
+/* 
+ * TEMPLATE DE NOVO COMPONENTE
+ * 
+ * Use este arquivo como template para criar novos componentes
+ * Copie e adapte para suas necessidades
+ */
+
+/* ========================================
+   NOME DO COMPONENTE
+   ======================================== */
+
+/* Container Principal */
+.component-name {
+    /* Layout */
+    display: flex; /* ou grid, block, etc */
+    gap: var(--spacing-md);
+    
+    /* Spacing */
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    
+    /* Visual */
+    background-color: var(--bg-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    
+    /* Typography */
+    color: var(--text-dark);
+    
+    /* Transitions */
+    transition: all var(--transition-normal);
+}
+
+/* Estados de Hover */
+.component-name:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Estados de Focus (para elementos interativos) */
+.component-name:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   SUB-ELEMENTOS
+   ======================================== */
+
+/* Header do Componente */
+.component-name-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.component-name-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.component-name-subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-top: var(--spacing-xs);
+}
+
+/* Conteúdo do Componente */
+.component-name-content {
+    padding: var(--spacing-lg);
+}
+
+.component-name-item {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-light);
+    transition: background-color var(--transition-fast);
+}
+
+.component-name-item:last-child {
+    border-bottom: none;
+}
+
+.component-name-item:hover {
+    background-color: var(--bg-gray);
+}
+
+/* Ícones */
+.component-name-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    border-radius: var(--radius-circle);
+    color: var(--text-dark);
+}
+
+/* Botões */
+.component-name-btn {
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+    border: none;
+    border-radius: var(--radius-round);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.component-name-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary);
+}
+
+.component-name-btn:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   MODIFICADORES
+   ======================================== */
+
+/* Versão compacta */
+.component-name--compact {
+    padding: var(--spacing-md);
+}
+
+/* Versão destacada */
+.component-name--featured {
+    border: 2px solid var(--primary-color);
+    background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-gray) 100%);
+}
+
+/* Versão desabilitada */
+.component-name--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   GRID/LAYOUT ESPECÍFICO
+   ======================================== */
+
+.component-name-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.component-name-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+/* ========================================
+   ESTADOS
+   ======================================== */
+
+/* Loading State */
+.component-name--loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.component-name--loading::after {
+    content: '';
+    /* Adicione spinner ou animação de loading */
+}
+
+/* Success State */
+.component-name--success {
+    border-color: #4CAF50;
+}
+
+/* Error State */
+.component-name--error {
+    border-color: #F44336;
+}
+
+/* ========================================
+   ANIMAÇÕES
+   ======================================== */
+
+@keyframes component-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.component-name--animated {
+    animation: component-fade-in 0.5s ease-out;
+}
+
+/* ========================================
+   RESPONSIVE (adicione aqui ou em responsive.css)
+   ======================================== */
+
+@media (max-width: 1200px) {
+    .component-name-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .component-name-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .component-name {
+        padding: var(--spacing-md);
+    }
+    
+    .component-name-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+   ======================================== */
+
+/* Melhorar foco para teclado */
+.component-name-btn:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Alto contraste para melhor legibilidade */
+@media (prefers-contrast: high) {
+    .component-name {
+        border: 2px solid var(--text-dark);
+    }
+}
+
+/* Respeitar preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .component-name,
+    .component-name-item,
+    .component-name-btn {
+        transition: none;
+    }
+    
+    .component-name--animated {
+        animation: none;
+    }
+}
+
+/* ========================================
+   DARK MODE (opcional)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+    .component-name {
+        background-color: #1a1a1a;
+        color: #ffffff;
+    }
+    
+    .component-name-item:hover {
+        background-color: #2a2a2a;
+    }
+}
+
+/* ========================================
+   PRINT STYLES (opcional)
+   ======================================== */
+
+@media print {
+    .component-name {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .component-name-btn {
+        display: none; /* Ocultar botões na impressão */
+    }
+}
+
+/* ========================================
+   NOTAS DE USO
+   ========================================
+   
+   HTML Exemplo:
+   
+   <div class="component-name">
+       <div class="component-name-header">
+           <h2 class="component-name-title">Título</h2>
+           <p class="component-name-subtitle">Subtítulo</p>
+       </div>
+       <div class="component-name-content">
+           <div class="component-name-item">Item 1</div>
+           <div class="component-name-item">Item 2</div>
+       </div>
+       <button class="component-name-btn">Ação</button>
+   </div>
+   
+   Modificadores:
+   - component-name--compact
+   - component-name--featured
+   - component-name--disabled
+   
+   ======================================== */
